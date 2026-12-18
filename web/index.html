@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rachman 7X Livery Studio</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 16V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9M4 13h16M7 16v2m10-2v2M6 16h12" />
+      </svg>
+      <h1 class="brand-name">Rachman 7X Livery Studio</h1>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Workspace modes">
+      <button type="button" class="tab-btn is-active" data-mode="single">Single unit</button>
+      <button type="button" class="tab-btn" data-mode="batch">Batch roster</button>
+      <button type="button" class="tab-btn" data-mode="prepare">Prepare base</button>
+    </nav>
+
+    <div class="meta-readout" id="metaReadout">2048 × 2048 · RGB</div>
+  </header>
+
+  <main class="workbench">
+    <aside class="rail">
+      <!-- SINGLE UNIT PANEL -->
+      <section class="panel" id="panel-single">
+        <div class="field-group">
+          <label class="field-label" for="singlePreset">Chassis preset</label>
+          <select id="singlePreset" class="control"></select>
+          <p class="field-hint" id="presetDesc"></p>
+        </div>
+
+        <div class="row-2">
+          <div class="field-group">
+            <label class="field-label" for="singleCode">Unit code</label>
+            <input id="singleCode" class="control mono" type="text" value="JB5-37" placeholder="JB5-37">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="singleHotline">Hotline</label>
+            <input id="singleHotline" class="control mono" type="text" value="0812-7707-0137" placeholder="0812-7707-0137">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="singleTitle">Windshield nickname</label>
+          <input id="singleTitle" class="control" type="text" value="Creating God" placeholder="Creating God">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="singleQuote">Rear glass quote</label>
+          <textarea id="singleQuote" class="control" rows="2" placeholder='"Lyric..." — A7X'>"We're creating God, master of our designs." — A7X</textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <label class="check-row">
+            <input id="singleTransparent" type="checkbox">
+            <span>Transparent glass (RGBA)</span>
+          </label>
+          <label class="check-row">
+            <input id="singleUniversal" type="checkbox">
+            <span>Skip master duplicate check</span>
+          </label>
+        </div>
+
+        <div class="field-group" id="singleBpWrap" hidden>
+          <label class="field-label" for="singleBlueprint">UV blueprint</label>
+          <select id="singleBlueprint" class="control"></select>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="btnPreview">Render preview</button>
+          <button type="button" class="btn btn-primary" id="btnExportSingle">Export PNG</button>
+        </div>
+      </section>
+
+      <!-- BATCH ROSTER PANEL -->
+      <section class="panel" id="panel-batch" hidden>
+        <div class="field-group">
+          <label class="field-label" for="batchRosterSelect">Saved roster</label>
+          <select id="batchRosterSelect" class="control"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="batchZipName">Output archive name</label>
+          <input id="batchZipName" class="control mono" type="text" value="Rachman7X_Batch_Contoh.zip">
+        </div>
+
+        <div class="field-group">
+          <label class="check-row">
+            <input id="batchTransparent" type="checkbox">
+            <span>Transparent glass (RGBA)</span>
+          </label>
+        </div>
+
+        <div class="field-group" id="batchBpWrap" hidden>
+          <label class="field-label" for="batchBlueprint">Default UV blueprint</label>
+          <select id="batchBlueprint" class="control"></select>
+        </div>
+
+        <div class="roster-table-wrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Preset</th>
+                <th>Title</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-full" id="btnBuildBatch">Build and package ZIP</button>
+        </div>
+      </section>
+
+      <!-- PREPARE BASE PANEL -->
+      <section class="panel" id="panel-prepare" hidden>
+        <div class="field-group">
+          <label class="field-label" for="prepPreset">Target preset</label>
+          <select id="prepPreset" class="control"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prepFile">Source livery image (2048 × 2048)</label>
+          <input id="prepFile" class="control file-input" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prepOutName">Output filename in bases/</label>
+          <input id="prepOutName" class="control mono" type="text" value="jb5_v1_custom.png">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prepBlueprint">Optional UV blueprint mask</label>
+          <select id="prepBlueprint" class="control"></select>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-full" id="btnPrepareBase">Clean and save base</button>
+        </div>
+      </section>
+
+      <div class="rail-footer" id="downloadArea" hidden>
+        <a id="downloadLink" class="download-link" href="#" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span id="downloadLabel">Download file</span>
+        </a>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-toolbar">
+        <div class="seg-group" role="group" aria-label="Viewport focus">
+          <button type="button" class="seg-btn is-active" data-crop="full">Full UV</button>
+          <button type="button" class="seg-btn" data-crop="ws">Windshield</button>
+          <button type="button" class="seg-btn" data-crop="rq">Rear quote</button>
+          <button type="button" class="seg-btn" data-crop="hot">Hotline</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Zoom level">
+          <button type="button" class="seg-btn is-active" data-zoom="fit">Fit</button>
+          <button type="button" class="seg-btn" data-zoom="50">50%</button>
+          <button type="button" class="seg-btn" data-zoom="100">100%</button>
+        </div>
+      </div>
+
+      <div class="canvas-viewport" id="canvasViewport">
+        <canvas id="previewCanvas" width="2048" height="2048"></canvas>
+      </div>
+
+      <footer class="statusbar" id="statusBar">
+        <span class="status-text" id="statusText">Ready</span>
+        <span class="status-audit mono" id="auditStatus">No audit run yet</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

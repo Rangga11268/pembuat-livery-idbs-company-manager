@@ -17,6 +17,9 @@ cmd="$1"
 shift
 
 case "$cmd" in
+  gui)
+    exec "$PY" "$DIR/gui_server.py" "$@"
+    ;;
   list)
     exec "$PY" "$SCRIPT" list-presets "$@"
     ;;
