@@ -5,8 +5,10 @@ Tool Python lokal untuk membuat dan mengganti julukan kaca depan, kutipan lirik 
 ## Struktur Folder
 
 - `generate_livery.py` — Script CLI utama
+- `livery` — Wrapper CLI singkat (otomatis memakai `.venv` & path default)
 - `bases/` — 8 *blank base* bersih 2048×2048 px siap pakai (`jb5_v1`, `jb5_v2`, `sdd_v1`, `sdd_v2`, `r25_v1`, `r25_v2`, `jb3_v2`, `sr2_v1`)
 - `roster_contoh.csv` & `roster_contoh.json` — Contoh daftar unit (memakai judul A7X baru yang belum terpakai)
+- `roster_master_61.csv` — Roster lengkap 61 armada Master Pack (`2 Universal`, `36 JB5`, `8 SDD`, `15 R25`)
 - `DAFTAR_MASTER_ARMADA_RACHMAN7X_ALL_IN_ONE.txt` — Katalog 59 unit lama untuk cek duplikat otomatis
 - `requirements.txt` — Daftar library Python
 
@@ -23,11 +25,15 @@ Script otomatis mencari font bawaan Windows (`Palatino Linotype` / `Georgia` unt
 --font-serif path/ke/font.ttf --font-italic path/ke/italic.ttf --font-sans path/ke/bold.ttf
 ```
 
-## 2. Daftar Preset Sasis
+## 2. Daftar Preset & Wrapper Singkat (`./livery`)
 
 ```bash
-python generate_livery.py list-presets
+./livery list
+./livery build roster_contoh.csv --zip Rachman7X_Batch_Baru.zip
+./livery master   # Generate ulang seluruh 61 unit Master Pack -> Rachman7X_Master_61_Armada.zip
 ```
+
+*(Tambahkan `--transparent-glass --blueprint <file_uv.png>` pada `single` atau `build` jika sewaktu-waktu butuh ekspor RGBA kaca transparan.)*
 
 Preset tersedia: `jb5_v1`, `jb5_v2`, `sdd_v1`, `sdd_v2`, `r25_v1`, `r25_v2`, `jb3_v2`, `sr2_v1`.
 

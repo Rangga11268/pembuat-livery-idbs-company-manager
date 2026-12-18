@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 output/
+output_master/
 *.zip
 audit_sheet.png
+audit_sheet_master.png
 .DS_Store

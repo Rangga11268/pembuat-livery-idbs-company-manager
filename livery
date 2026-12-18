@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$DIR/.venv/bin/python"
+if [[ ! -x "$PY" ]]; then
+  PY="python3"
+fi
+SCRIPT="$DIR/generate_livery.py"
+
+if [[ $# -eq 0 ]]; then
+  "$PY" "$SCRIPT" --help
+  exit 0
+fi
+
+cmd="$1"
+shift
+
+case "$cmd" in
+  list)
+    exec "$PY" "$SCRIPT" list-presets "$@"
+    ;;
+  master)
+    exec "$PY" "$SCRIPT" build "$DIR/roster_master_61.csv" \
+      --bases-dir "$DIR/bases" \
+      --out-dir "$DIR/output_master" \
+      --audit-sheet "$DIR/audit_sheet_master.png" \
+      --zip "$DIR/Rachman7X_Master_61_Armada.zip" \
+      "$@"
+    ;;
+  build)
+    if [[ $# -lt 1 ]]; then
+      echo "Usage: ./livery build <roster.csv|json> [extra flags...]" >&2
+      exit 2
+    fi
+    roster="$1"
+    shift
+    extra=(--bases-dir "$DIR/bases" --out-dir "$DIR/output" --audit-sheet "$DIR/audit_sheet.png")
+    if [[ "$(basename "$roster")" != "roster_master_61.csv" && -f "$DIR/DAFTAR_MASTER_ARMADA_RACHMAN7X_ALL_IN_ONE.txt" ]]; then
+      extra+=(--existing-roster "$DIR/DAFTAR_MASTER_ARMADA_RACHMAN7X_ALL_IN_ONE.txt")
+    fi
+    exec "$PY" "$SCRIPT" build "$roster" "${extra[@]}" "$@"
+    ;;
+  *)
+    exec "$PY" "$SCRIPT" "$cmd" "$@"
+    ;;
+esac

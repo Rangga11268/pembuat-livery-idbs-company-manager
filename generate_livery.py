@@ -430,6 +430,38 @@ def load_closed_uv_mask(bp_path: str, size: int = CANVAS_SIZE) -> np.ndarray:
     return uv_clean
 
 
+def load_glass_mask(bp_path: str, size: int = CANVAS_SIZE) -> np.ndarray:
+    """Deteksi area kaca biru pada wireframe UV (eroded 3px agar karet kaca tetap solid)."""
+    bp = np.array(
+        Image.open(bp_path).convert("RGB").resize((size, size), Image.Resampling.LANCZOS),
+        dtype=np.int16,
+    )
+    r, g, b = bp[..., 0], bp[..., 1], bp[..., 2]
+    blue_glass = (b - r > 28) & (b - g > 28) & (b > 75)
+    blue_glass = ndimage.binary_closing(blue_glass, structure=np.ones((7, 7)))
+    blue_glass = ndimage.binary_fill_holes(blue_glass)
+    return ndimage.binary_erosion(blue_glass, structure=np.ones((5, 5)))
+
+
+def apply_transparent_glass(rgb_arr: np.ndarray, glass_mask: np.ndarray) -> np.ndarray:
+    """Konversi RGB Kaca Solid menjadi RGBA dengan kaca polos transparan & stiker tetap solid."""
+    r = rgb_arr[..., 0].astype(np.float32)
+    g = rgb_arr[..., 1].astype(np.float32)
+    b = rgb_arr[..., 2].astype(np.float32)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    sat = np.where(mx > 0, (mx - mn) * 255.0 / np.maximum(mx, 1.0), 0.0)
+    is_blue_tint = (b - r > 15) & (b - g > 10) & (lum < 120)
+    stickers = glass_mask & (~is_blue_tint) & ((lum > 88) | ((sat > 50) & (lum > 55)))
+    stickers = ndimage.binary_dilation(stickers, structure=np.ones((5, 5)))
+
+    alpha = np.full(rgb_arr.shape[:2], 255, dtype=np.uint8)
+    alpha[glass_mask & (~stickers)] = 0
+    alpha_img = Image.fromarray(alpha, "L").filter(ImageFilter.GaussianBlur(0.8))
+    return np.dstack([rgb_arr, np.array(alpha_img, dtype=np.uint8)])
+
+
 def _coons_patch(arr: np.ndarray, z: EraseZone) -> np.ndarray:
     out = arr.astype(np.float32).copy()
     x0, x1, y0, y1, m = z.x0, z.x1, z.y0, z.y1, z.margin
@@ -904,17 +936,18 @@ def render_unit(
 
 def audit_unit(arr: np.ndarray, preset: Preset, code: str) -> List[str]:
     errors: List[str] = []
-    if arr.shape != (CANVAS_SIZE, CANVAS_SIZE, 3):
-        errors.append(f"[{code}] Ukuran tidak valid: {arr.shape} (harus 2048x2048x3 RGB)")
+    if arr.ndim != 3 or arr.shape[:2] != (CANVAS_SIZE, CANVAS_SIZE) or arr.shape[2] not in (3, 4):
+        errors.append(f"[{code}] Ukuran tidak valid: {arr.shape} (harus 2048x2048x3/4)")
         return errors
 
+    rgb = arr[..., :3]
     y0, y1, x0, x1 = preset.ws_hole_box
-    ws_zeros = int((arr[y0:y1, x0:x1].max(axis=2) == 0).sum())
+    ws_zeros = int((rgb[y0:y1, x0:x1].max(axis=2) == 0).sum())
     if ws_zeros > 0:
         errors.append(f"[{code}] Terdeteksi {ws_zeros} piksel lubang hitam (0,0,0) di kaca depan.")
 
     for idx, (wy0, wy1, wx0, wx1) in enumerate(preset.wheel_arches, 1):
-        w_max = int(arr[wy0:wy1, wx0:wx1].max())
+        w_max = int(rgb[wy0:wy1, wx0:wx1].max())
         if w_max > 0:
             errors.append(f"[{code}] Ruang roda #{idx} tidak hitam pekat (max RGB={w_max}).")
 
@@ -1028,6 +1061,8 @@ def cmd_single(args: argparse.Namespace) -> None:
     }
     base_arr = np.array(Image.open(args.base).convert("RGB"))
     bp_mask = load_closed_uv_mask(args.blueprint, CANVAS_SIZE) if args.blueprint else None
+    if args.transparent_glass and not args.blueprint:
+        raise SystemExit("Flag --transparent-glass membutuhkan --blueprint <file_uv> untuk deteksi area kaca.")
     arr = render_unit(
         base_arr=base_arr,
         preset=preset,
@@ -1047,8 +1082,14 @@ def cmd_single(args: argparse.Namespace) -> None:
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(arr, "RGB").save(out, format="PNG", compress_level=4)
-    print(f"[OK] Selesai: {out} ({arr.shape[1]}x{arr.shape[0]} RGB Kaca Solid)")
+    if args.transparent_glass:
+        glass_mask = load_glass_mask(args.blueprint, CANVAS_SIZE)
+        out_arr = apply_transparent_glass(arr, glass_mask)
+        Image.fromarray(out_arr, "RGBA").save(out, format="PNG", compress_level=4)
+        print(f"[OK] Selesai: {out} ({out_arr.shape[1]}x{out_arr.shape[0]} RGBA Kaca Transparan)")
+    else:
+        Image.fromarray(arr, "RGB").save(out, format="PNG", compress_level=4)
+        print(f"[OK] Selesai: {out} ({arr.shape[1]}x{arr.shape[0]} RGB Kaca Solid)")
 
 
 def cmd_build(args: argparse.Namespace) -> None:
@@ -1079,6 +1120,7 @@ def cmd_build(args: argparse.Namespace) -> None:
     bases_dir = Path(args.bases_dir)
     base_cache: Dict[str, np.ndarray] = {}
     bp_cache: Dict[str, np.ndarray] = {}
+    glass_cache: Dict[str, np.ndarray] = {}
     audit_items: List[Tuple[str, Preset, np.ndarray]] = []
     manifest_lines = [
         "==========================================================================",
@@ -1128,11 +1170,15 @@ def cmd_build(args: argparse.Namespace) -> None:
             base_cache[base_path_str] = np.array(Image.open(bp_file).convert("RGB"))
 
         bp_mask = None
-        bp_arg = row.get("blueprint") or ""
+        bp_arg = row.get("blueprint") or args.blueprint or ""
         if bp_arg:
             if bp_arg not in bp_cache:
                 bp_cache[bp_arg] = load_closed_uv_mask(bp_arg, CANVAS_SIZE)
             bp_mask = bp_cache[bp_arg]
+        if args.transparent_glass and not bp_arg:
+            raise SystemExit(
+                f"Baris {i} ({code}): --transparent-glass butuh blueprint (--blueprint atau kolom 'blueprint' di roster)."
+            )
 
         arr = render_unit(
             base_arr=base_cache[base_path_str],
@@ -1149,13 +1195,20 @@ def cmd_build(args: argparse.Namespace) -> None:
         all_errors.extend(errs)
 
         custom_name = row.get("filename", "")
-        fname = custom_name if custom_name else f"{code}_Rachman7X_{safe_slug(title)}_Reborn_AKAP_Solid.png"
+        suffix = "Kaca_Transparan" if args.transparent_glass else "Solid"
+        fname = custom_name if custom_name else f"{code}_Rachman7X_{safe_slug(title)}_Reborn_AKAP_{suffix}.png"
         rel_path = f"{preset.folder}/{fname}"
         dest = out_dir / rel_path
         dest.parent.mkdir(parents=True, exist_ok=True)
 
         buf = io.BytesIO()
-        Image.fromarray(arr, "RGB").save(buf, format="PNG", compress_level=4)
+        if args.transparent_glass:
+            if bp_arg not in glass_cache:
+                glass_cache[bp_arg] = load_glass_mask(bp_arg, CANVAS_SIZE)
+            out_arr = apply_transparent_glass(arr, glass_cache[bp_arg])
+            Image.fromarray(out_arr, "RGBA").save(buf, format="PNG", compress_level=4)
+        else:
+            Image.fromarray(arr, "RGB").save(buf, format="PNG", compress_level=4)
         png_bytes = buf.getvalue()
         dest.write_bytes(png_bytes)
         zip_entries.append((rel_path, png_bytes))
@@ -1217,6 +1270,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_single.add_argument("--output", required=True, help="File PNG output.")
     p_single.add_argument("--blueprint", help="Opsional: file wireframe blueprint.")
     p_single.add_argument("--auto-clean", action="store_true", help="Bersihkan teks lama di base otomatis.")
+    p_single.add_argument("--transparent-glass", action="store_true", help="Opsional: ekspor RGBA kaca transparan (butuh --blueprint).")
     p_single.add_argument("--allow-warnings", action="store_true", help="Tetap simpan meski ada warning audit.")
     p_single.add_argument("--font-serif")
     p_single.add_argument("--font-italic")
@@ -1231,7 +1285,9 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_build.add_argument("--deflate", action="store_true", help="Gunakan ZIP_DEFLATED (default ZIP_STORED lebih cepat).")
     p_build.add_argument("--audit-sheet", help="Opsional: simpan contact sheet audit visual (.png).")
     p_build.add_argument("--existing-roster", help="Opsional: file katalog lama (.txt/.csv) untuk cek duplikat.")
+    p_build.add_argument("--blueprint", help="Opsional: blueprint UV default untuk seluruh baris roster.")
     p_build.add_argument("--auto-clean", action="store_true", help="Bersihkan teks lama di base sebelum render.")
+    p_build.add_argument("--transparent-glass", action="store_true", help="Opsional: ekspor RGBA kaca transparan (butuh blueprint).")
     p_build.add_argument("--allow-warnings", action="store_true", help="Tetap buat ZIP meski ada warning audit.")
     p_build.add_argument("--font-serif")
     p_build.add_argument("--font-italic")
