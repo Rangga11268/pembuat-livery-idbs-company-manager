@@ -92,13 +92,12 @@ def _resolve_safe_path(rel_or_abs: str) -> Path:
 
 def _list_blueprints() -> List[Dict[str, str]]:
     items: List[Dict[str, str]] = []
-    bahan_dir = ROOT_DIR.parent / "BAHAN"
-    for folder, prefix in ((ROOT_DIR / "blueprints", "blueprints"), (bahan_dir, "../BAHAN")):
-        if not folder.is_dir():
-            continue
-        for f in sorted(folder.iterdir()):
+    bp_dir = ROOT_DIR / "blueprints"
+    if bp_dir.is_dir():
+        for f in sorted(bp_dir.iterdir()):
             if f.is_file() and f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
-                items.append({"label": f"{prefix}/{f.name}", "path": str(f.resolve())})
+                label = f.stem.replace("_", " ")
+                items.append({"label": label, "path": str(f.resolve())})
     return items
 
 
