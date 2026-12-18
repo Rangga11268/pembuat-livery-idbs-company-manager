@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+output/
+*.zip
+audit_sheet.png
+.DS_Store

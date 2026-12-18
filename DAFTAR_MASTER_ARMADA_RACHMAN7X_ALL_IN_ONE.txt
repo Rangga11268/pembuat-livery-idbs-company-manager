@@ -1,0 +1,111 @@
+================================================================================
+  RACHMAN 7X TRANSPORTATION (#7xGank) - ALL-IN-ONE MASTER PACK (EDISI AKAP)     
+  100% KACA SOLID • NATIVE HD 2048x2048 LOSSLESS PNG • SIAP EKSTRAK DI LAPTOP   
+================================================================================
+
+Total Isi Paket   : 61 Livery Bus (RGB 24-bit Kaca Solid, 2048x2048 PNG)
+                    + 1 Crest Logo Resmi HD (RGBA Transparan, 2048x2048 PNG)
+                    = 62 File Gambar + 1 File Daftar Armada (.txt)
+
+STRUKTUR FOLDER:
+  01_Universal_Reguler/       ->  2 Livery (JB3+ Burgundy & SR2 Hijau)
+  02_Jetbus5_SHD/             -> 36 Livery (JB5-01 s.d. JB5-36 lengkap + Reborn eks-JB3+ & eks-SR2)
+  03_Jetbus5_SDD_DoubleDecker/->  8 Livery (SDD-01 s.d. SDD-08 lengkap)
+  04_Skylander_R25_Tronton/   -> 15 Livery (R25-01 s.d. R25-15 lengkap)
+  05_Logo_HD/                 ->  1 File Crest Logo Transparan HD 2048x2048
+
+STANDAR PERBAIKAN FINAL (ZERO DEFECT):
+  - 100% Format Kaca Solid (RGB 24-bit opaque tanpa alpha channel).
+  - JB3+ Universal Burgundy: sisa angka '4'/'0202' & tanda kutip berlebih bersih.
+  - JB5 SHD (JB5-01..36): bebas lubang hitam huruf, bebas smear vertikal emas,
+    kaca belakang diagonal utuh simetris, hotline bersih tanpa ghosting.
+  - JB5 SDD (SDD-04, 06, 08): label kecil 'SDD-03' lama di sudut bumper sudah
+    dihapus bersih 100% sebelum pemasangan badge unit baru; tanpa sliver emas.
+  - Skylander R25 (R25-01..15): gradien vignette kaca depan disambung mulus
+    tanpa batas persegi; kaca belakang & panel hotline bersih.
+  - Seluruh 7 julukan eks-JB3+ sudah reborn ke JB5-28..34 (JB3-07 -> UNBOUND)
+    & 2 julukan eks-SR2 sudah reborn ke JB5-35..36 (Beast and the Harlot &
+    A Little Piece of Heaven). Unit JB3+ & SR2 cukup pakai 01_Universal_Reguler/.
+  - Bebas tulisan 'BUS PARIWISATA', selendang 3D-clean, ruang roda hitam pekat.
+
+--------------------------------------------------------------------------------
+01. UNIVERSAL / REGULER FLEET (2 LIVERY • HOTLINE PUSAT 0812-7707-0000)
+--------------------------------------------------------------------------------
+  - JB3_Universal_Rachman7X_DeepBurgundy_AKAP.png (JB3+ Selendang & Non-Selendang)
+  - SR2_Universal_Rachman7X_BritishGreen_AKAP.png (Laksana Legacy SR2)
+
+--------------------------------------------------------------------------------
+02. ADIPUTRO JETBUS 5 SHD (36 LIVERY • JB5-01 s.d. JB5-36)
+--------------------------------------------------------------------------------
+  [JB5-01] Hail to the King          | V1 Hijau    | 0812-7707-0101 | Batch 1
+  [JB5-02] Unholy Confessions        | V2 Burgundy | 0812-7707-0102 | Batch 1
+  [JB5-03] Welcome to the Family     | V1 Hijau    | 0812-7707-0103 | Batch 1
+  [JB5-04] Almost Easy               | V2 Burgundy | 0812-7707-0104 | Batch 1
+  [JB5-05] Gunslinger                | V1 Hijau    | 0812-7707-0105 | Batch 1
+  [JB5-06] Fiction                   | V1 Hijau    | 0812-7707-0106 | Batch 1
+  [JB5-07] Cosmic                    | V2 Burgundy | 0812-7707-0107 | Batch 1
+  [JB5-08] Nobody                    | V1 Hijau    | 0812-7707-0108 | Batch 5
+  [JB5-09] This Means War            | V2 Burgundy | 0812-7707-0109 | Batch 5
+  [JB5-10] Higher                    | V1 Hijau    | 0812-7707-0110 | Batch 5
+  [JB5-11] Crimson Day               | V2 Burgundy | 0812-7707-0111 | Batch 5
+  [JB5-12] Coming Home               | V1 Hijau    | 0812-7707-0112 | Batch 5
+  [JB5-13] Heretic                   | V2 Burgundy | 0812-7707-0113 | Batch 5
+  [JB5-14] Carry On                  | V1 Hijau    | 0812-7707-0114 | Batch 5
+  [JB5-15] Not Ready to Die          | V2 Burgundy | 0812-7707-0115 | Batch 5
+  [JB5-16] M.I.A.                    | V1 Hijau    | 0812-7707-0116 | Batch 5
+  [JB5-17] Natural Born Killer       | V2 Burgundy | 0812-7707-0117 | Batch 5
+  [JB5-18] Until the End             | V1 Hijau    | 0812-7707-0118 | Batch 7A
+  [JB5-19] Burn It Down              | V2 Burgundy | 0812-7707-0119 | Batch 7A
+  [JB5-20] Set Me Free               | V1 Hijau    | 0812-7707-0120 | Batch 7A
+  [JB5-21] Chapter Four              | V2 Burgundy | 0812-7707-0121 | Batch 7A
+  [JB5-22] St. James                 | V1 Hijau    | 0812-7707-0122 | Batch 7A
+  [JB5-23] Brompton Cocktail         | V2 Burgundy | 0812-7707-0123 | Batch 7A
+  [JB5-24] Fermi Paradox             | V1 Hijau    | 0812-7707-0124 | Batch 7A
+  [JB5-25] Sidewinder                | V2 Burgundy | 0812-7707-0125 | Batch 7A
+  [JB5-26] Lost                      | V1 Hijau    | 0812-7707-0126 | Batch 7A
+  [JB5-27] Mad Hatter                | V2 Burgundy | 0812-7707-0127 | Batch 7A
+  [JB5-28] Nightmare                 | V1 Hijau    | 0812-7707-0128 | Batch 9 (ex-JB3-01)
+  [JB5-29] Bat Country               | V2 Burgundy | 0812-7707-0129 | Batch 9 (ex-JB3-02)
+  [JB5-30] Buried Alive              | V1 Hijau    | 0812-7707-0130 | Batch 9 (ex-JB3-03)
+  [JB5-31] Afterlife                 | V2 Burgundy | 0812-7707-0131 | Batch 9 (ex-JB3-04)
+  [JB5-32] Seize the Day             | V1 Hijau    | 0812-7707-0132 | Batch 9 (ex-JB3-05)
+  [JB5-33] The Stage                 | V2 Burgundy | 0812-7707-0133 | Batch 9 (ex-JB3-06)
+  [JB5-34] Unbound                   | V1 Hijau    | 0812-7707-0134 | Batch 9 (ex-JB3-07)
+  [JB5-35] Beast and the Harlot      | V1 Hijau    | 0812-7707-0135 | Reborn (ex-SR2-01)
+  [JB5-36] A Little Piece of Heaven  | V2 Burgundy | 0812-7707-0136 | Reborn (ex-SR2-02)
+
+--------------------------------------------------------------------------------
+03. ADIPUTRO JETBUS 5 SDD DOUBLE DECKER (8 LIVERY • SDD-01 s.d. SDD-08)
+--------------------------------------------------------------------------------
+  [SDD-01] Roman Sky                 | V1 Hijau    | 0812-7707-0501
+  [SDD-02] Acid Rain                 | V2 Burgundy | 0812-7707-0502
+  [SDD-03] Dancing Dead              | V1 Hijau    | 0812-7707-0503
+  [SDD-04] Exist                     | V1 Hijau    | 0812-7707-0504
+  [SDD-05] Planets                   | V2 Burgundy | 0812-7707-0505
+  [SDD-06] Paradigm                  | V1 Hijau    | 0812-7707-0506
+  [SDD-07] The Wicked End            | V2 Burgundy | 0812-7707-0507
+  [SDD-08] Angels                    | V1 Hijau    | 0812-7707-0508
+
+--------------------------------------------------------------------------------
+04. NEW ARMADA SKYLANDER R25 TRONTON (15 LIVERY • R25-01 s.d. R25-15)
+--------------------------------------------------------------------------------
+  [R25-01] Dear God                  | V1 Hijau    | 0812-7707-0301
+  [R25-02] So Far Away               | V2 Burgundy | 0812-7707-0302
+  [R25-03] Shepherd of Fire          | V1 Hijau    | 0812-7707-0303
+  [R25-04] Critical Acclaim          | V2 Burgundy | 0812-7707-0304
+  [R25-05] Save Me                   | V1 Hijau    | 0812-7707-0305
+  [R25-06] Danger Line               | V1 Hijau    | 0812-7707-0306
+  [R25-07] Blinded in Chains         | V2 Burgundy | 0812-7707-0307
+  [R25-08] Second Heartbeat          | V1 Hijau    | 0812-7707-0308
+  [R25-09] Requiem                   | V2 Burgundy | 0812-7707-0309
+  [R25-10] Remenissions              | V1 Hijau    | 0812-7707-0310
+  [R25-11] Strength of the World     | V1 Hijau    | 0812-7707-0311
+  [R25-12] Trashed and Scattered     | V2 Burgundy | 0812-7707-0312
+  [R25-13] Victim                    | V1 Hijau    | 0812-7707-0313
+  [R25-14] God Damn                  | V2 Burgundy | 0812-7707-0314
+  [R25-15] Crossroads                | V1 Hijau    | 0812-7707-0315
+
+--------------------------------------------------------------------------------
+05. LOGO RESMI HD (1 FILE)
+--------------------------------------------------------------------------------
+  - Rachman7X_7xGank_Crest_Logo_HD_2048_Transparent.png (2048x2048 RGBA)
