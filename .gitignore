@@ -6,4 +6,7 @@ output_master/
 *.zip
 audit_sheet.png
 audit_sheet_master.png
+motion-studio/node_modules
+motion-studio/final/
+motion-studio/public/assets/sdd_sheet.png
 .DS_Store
